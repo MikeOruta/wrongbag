@@ -39,13 +39,18 @@ FOOTER = f'''<div class="hazard"><span>IT WAS NEVER HERS</span></div>
 </div></footer>'''
 
 
+BODIES = {}
+
+
 def page(file, title, body, active=None, chrome=True):
     head = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Wrong Bag</title><link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,{LOGO_SVG.replace('"', "'").replace('#', '%23')}"></head><body>
 '''
-    html = head + (nav(active) if chrome else '') + body + (FOOTER if chrome else '') + '\n</body></html>\n'
+    inner = (nav(active) if chrome else '') + body + (FOOTER if chrome else '')
+    BODIES[file] = inner
+    html = head + inner + '\n</body></html>\n'
     (OUT / file).write_text(html, encoding='utf-8')
     print('wrote', file)
 
@@ -364,3 +369,19 @@ states = f'''<div class="wrap" style="padding-top:60px;padding-bottom:60px">
 <div class="state"><p class="state-title">Mobile menu (390 × 844)</p>{MENU}</div>
 </div>'''
 page("states.html", "Components & states", states, chrome=False)
+
+
+# ---------------- COMBINED IMPORT SHEETS (one import -> many frames) ----------------
+def combo(file, title, files, width):
+    frames = ''.join(f'<div class="frame" data-frame="{f}" style="width:{width}px">{BODIES[f]}</div>' for f in files)
+    css = ('<style>.combo{display:flex;flex-direction:column;gap:240px;padding:0;background:#05060a}'
+           '.combo .frame{position:relative;overflow:hidden;background:var(--ink)}'
+           '.combo .nav{position:relative}</style>')
+    page(file, title, css + f'<div class="combo">{frames}</div>', chrome=False)
+
+
+combo("desktop-extras.html", "Desktop extras", ["screenings.html", "message-sent.html", "trailer-playing.html",
+      "synopsis-1.html", "synopsis-2.html", "synopsis-3.html", "synopsis-4.html",
+      "reserve.html", "reserved.html", "lightbox.html", "states.html"], 1440)
+combo("mobile-all.html", "Mobile", ["index.html", "story.html", "cast.html", "trailer.html", "screenings.html",
+      "synopsis-1.html", "reserve.html", "menu.html"], 390)
