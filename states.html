@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components & states · Wrong Bag</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 80 60' aria-hidden='true'><path d='M18 18v-6a10 10 0 0 1 20 0v6' fill='none' stroke='%23EDE6D8' stroke-width='5'/><rect x='4' y='18' width='48' height='36' rx='6' fill='%23EDE6D8'/><rect x='4' y='30' width='48' height='3' fill='%230E1117'/><rect x='24' y='27' width='8' height='8' rx='1.5' fill='%230E1117'/><path d='M40 16 Q56 14 62 30' fill='none' stroke='%23EDE6D8' stroke-width='2.5'/><g transform='rotate(18 66 44)'><path d='M58 32 h16 v22 h-16 z' fill='%23F2A900'/><circle cx='66' cy='36' r='2' fill='%230E1117'/><text x='66' y='51' font-family='Anton' font-size='13' text-anchor='middle' fill='%230E1117'>?</text></g></svg>"></head><body>
+<div class="wrap" style="padding-top:60px;padding-bottom:60px">
+<p class="label">Wrong Bag · Figma import sheet</p><h1 class="h2">Components &amp; states</h1>
+<p class="body">Import this page to get every hover state, overlay and pop-up as separate layers. Turn each into a Figma component / variant.</p>
+
+<div class="state"><p class="state-title">Buttons · Default / Hover</p><div class="row-demo">
+<a class="btn btn-primary">Watch trailer ▶</a><a class="btn btn-primary is-hover">Watch trailer ▶</a>
+<a class="btn btn-secondary">Read the story</a><a class="btn btn-secondary is-hover">Read the story</a>
+<a class="btn btn-primary btn-sm">Get tickets</a><a class="btn btn-primary btn-sm is-hover">Get tickets</a></div></div>
+
+<div class="state"><p class="state-title">Nav link · Default / Hover / Active</p><div class="row-demo" style="gap:48px">
+<span class="nav-link">Story</span><span class="nav-link" style="color:var(--amber)">Story</span><span class="nav-link active">Story</span></div></div>
+
+<div class="state"><p class="state-title">Tags · Amber / Red / Bone</p><div class="tags"><span class="tag tag-amber">Protagonist</span><span class="tag tag-red">Suspect</span><span class="tag tag-bone">Security</span></div></div>
+
+<div class="state"><p class="state-title">Filter chips · All / Scenes / Behind the scenes selected</p><div style="display:flex;flex-direction:column;gap:14px">
+<div class="filters"><span class="tag tag-amber">All</span><span class="tag tag-bone">Scenes</span><span class="tag tag-bone">Behind the scenes</span></div>
+<div class="filters"><span class="tag tag-bone">All</span><span class="tag tag-amber">Scenes</span><span class="tag tag-bone">Behind the scenes</span></div>
+<div class="filters"><span class="tag tag-bone">All</span><span class="tag tag-bone">Scenes</span><span class="tag tag-amber">Behind the scenes</span></div></div></div>
+
+<div class="state"><p class="state-title">Character card · Default / Hover</p><div class="cards cards-4" style="max-width:700px;grid-template-columns:1fr 1fr"><div class="card"><div class="still"><img src="img/restaurant.jpg" alt="Wambui" style="object-position:20% 30%"></div>
+  <div class="card-body"><span class="tag tag-amber">Protagonist</span><h3 class="h3">Wambui</h3><p>University student. Heartbroken, then accused.</p></div></div><div class="card is-hover"><div class="still"><img src="img/restaurant.jpg" alt="Wambui" style="object-position:20% 30%"></div>
+  <div class="card-body"><span class="tag tag-amber">Protagonist</span><h3 class="h3">Wambui</h3><p>University student. Heartbroken, then accused.</p></div></div></div></div>
+
+<div class="state"><p class="state-title">Input · Empty / Focused</p><div class="row-demo"><input class="input" style="width:320px" placeholder="Your name"><input class="input is-focus" style="width:320px" value="Wambui K."></div></div>
+
+<div class="state" id="toast"><p class="state-title">Toasts</p><div class="row-demo"><div class="toast"><b>✓</b>Link copied to clipboard</div><div class="toast"><b>✓</b>We’ll notify you when tickets open</div></div></div>
+
+<div class="state"><p class="state-title">Overlay · Reserve a seat</p><div class="dim" style="min-height:100vh;align-items:center"><div class="modal"><a href="screenings.html" class="close">✕</a>
+  <p class="label">Reserve a seat</p><h2 class="h2">Campus premiere</h2>
+  <p class="body" style="margin-bottom:28px">Fri 12 Dec 2026 · 6:00 PM · Main Auditorium, MMU</p>
+  <div class="field"><label>Full name</label><input class="input" placeholder="Your name"></div>
+  <div class="field"><label>Email</label><input class="input" placeholder="you@example.com"></div>
+  <div class="field"><label>Number of seats</label><div class="seats"><span class="on">1</span><span>2</span><span>3</span><span>4</span></div></div>
+  <div class="field checkbox"><i>✓</i> I’m a student (free entry — bring your student ID)</div>
+  <a href="reserved.html" class="btn btn-primary" style="width:100%;justify-content:center">Confirm reservation</a></div></div></div>
+<div class="state"><p class="state-title">Overlay · Seat reserved</p><div class="dim" style="min-height:100vh;align-items:center"><div class="modal success"><a href="index.html" class="close">✕</a>
+  <div class="check">✓</div><p class="label" style="margin:8px 0 0">Seat reserved</p><h2 class="h2">You’re on the list</h2>
+  <p class="body">See you at the Main Auditorium, Multimedia University — Fri 12 Dec 2026, 6:00 PM. Bring your student ID. A confirmation has been sent to your email.</p>
+  <div class="btns" style="margin-top:8px"><a href="index.html" class="btn btn-primary">Back to home</a><a href="screenings.html" class="btn btn-secondary">Add to calendar</a></div></div></div></div>
+<div class="state"><p class="state-title">Overlay · Gallery lightbox</p><div class="dim" style="background:#05060a"><div class="lightbox"><a href="trailer.html" class="close" style="position:absolute;right:-64px;top:0">✕</a>
+  <div class="still"><img src="img/the-search.jpg" alt="the-search"></div>
+  <div class="lb-bar"><a href="lightbox.html" class="lb-arrow">‹</a><div style="text-align:center"><div class="h3">The search</div><p class="body" style="font-size:14px">Still 3 of 6 · Scene 04 · The university gate</p></div><a href="lightbox.html" class="lb-arrow">›</a></div></div></div></div>
+<div class="state"><p class="state-title">Mobile menu (390 × 844)</p><div class="mobile-menu"><div class="top"><a href="index.html" class="logo"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M18 18v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#EDE6D8" stroke-width="5"/><rect x="4" y="18" width="48" height="36" rx="6" fill="#EDE6D8"/><rect x="4" y="30" width="48" height="3" fill="#0E1117"/><rect x="24" y="27" width="8" height="8" rx="1.5" fill="#0E1117"/><path d="M40 16 Q56 14 62 30" fill="none" stroke="#EDE6D8" stroke-width="2.5"/><g transform="rotate(18 66 44)"><path d="M58 32 h16 v22 h-16 z" fill="#F2A900"/><circle cx="66" cy="36" r="2" fill="#0E1117"/><text x="66" y="51" font-family="Anton" font-size="13" text-anchor="middle" fill="#0E1117">?</text></g></svg><span><span class="word">WRONG <b>BAG</b></span></span></a><a href="index.html" class="close">✕</a></div>
+  <nav><a href="index.html" class="active">Home</a><a href="story.html">Story</a><a href="cast.html">Cast &amp; Crew</a><a href="trailer.html">Trailer &amp; Gallery</a><a href="screenings.html">Screenings &amp; Contact</a></nav>
+  <a href="screenings.html#where" class="btn btn-primary">Get tickets</a></div></div>
+</div>
+</body></html>
