@@ -80,7 +80,7 @@ def char_card(c, long=False, link=True):
 # ---------------- HOME ----------------
 home = f'''
 <section class="hero">
-  <img class="hero-img" src="img/the-search.jpg" alt="" style="object-position:70% 40%">
+  <img class="hero-img" src="img/the-search-hero.jpg" alt="" style="object-position:70% 40%">
   <div class="wrap">
     <span class="tag tag-amber">A short film · Drama / Crime</span>
     <h1 class="h1 big">Wrong<br><span class="amber">Bag</span></h1>
@@ -105,7 +105,7 @@ home = f'''
 </div></section>
 
 <section class="trailer-banner">
-  <img class="hero-img" src="img/trailer-frame.jpg" alt="">
+  <img class="hero-img" src="img/trailer-frame-hero.jpg" alt="">
   <a href="trailer-playing.html" class="play" aria-label="Play trailer">{PLAY_SVG}</a>
   <h2 class="h2" style="font-size:72px;line-height:76px;margin-top:32px">Watch the official trailer</h2>
   <p class="body" style="margin-top:8px">0:15 · Official teaser · “One mistake. One swap.”</p>
@@ -147,7 +147,7 @@ scenes = ''.join(f'''<div class="scene"><span class="dot {d}"></span>{still(i)}
                  for i, t, d, lab, h, p in SCENES)
 story = f'''
 <section class="hero page-hero">
-  <img class="hero-img" src="img/back-to-campus.jpg" alt="" style="object-position:50% 30%">
+  <img class="hero-img" src="img/back-to-campus-hero.jpg" alt="" style="object-position:50% 30%">
   <div class="wrap"><p class="crumb">Home / Story</p><h1 class="h1">The story</h1>
   <p class="lead">A short drama / crime film about mistaken identity, betrayal and proving your innocence.</p></div>
 </section>
@@ -213,7 +213,7 @@ CREW = [("Director", "Elsa Jemutai"), ("Producer", "Owen Murimi"), ("Screenwrite
 crew = ''.join(f'<li><span class="role">{r}</span><span class="name">{n}</span></li>' for r, n in CREW)
 cast = f'''
 <section class="hero page-hero">
-  <img class="hero-img" src="img/security-office.jpg" alt="" style="object-position:50% 40%">
+  <img class="hero-img" src="img/security-office-hero.jpg" alt="" style="object-position:50% 40%">
   <div class="wrap"><p class="crumb">Home / Cast &amp; Crew</p><h1 class="h1">Cast &amp; crew</h1>
   <p class="lead">The faces behind the night it happened.</p></div>
 </section>
@@ -285,7 +285,7 @@ SENT = '''<div class="form success" style="min-height:560px;justify-content:cent
 def screenings(sent):
     return f'''
 <section class="hero page-hero">
-  <img class="hero-img" src="img/back-to-campus.jpg" alt="" style="object-position:50% 25%">
+  <img class="hero-img" src="img/back-to-campus-hero.jpg" alt="" style="object-position:50% 25%">
   <div class="wrap"><p class="crumb">Home / Screenings &amp; Contact</p><h1 class="h1">See it first</h1>
   <p class="lead">Catch Wrong Bag on the big screen, or get in touch with the team.</p></div>
 </section>
